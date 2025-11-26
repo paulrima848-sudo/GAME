@@ -1,0 +1,117 @@
+Below is a complete **SQL script** for full **User CRUD** suitable for your Tic-Tac-Toe project (or any web app).
+This includes:
+
+✔ Create database
+✔ Create `users` table
+✔ Insert (Create)
+✔ Select (Read)
+✔ Update
+✔ Delete
+
+You can use this in **MySQL, MariaDB, PostgreSQL (slight syntax change)**.
+
+---
+
+# ✅ **1. Create Database & Table**
+
+```sql
+CREATE DATABASE tic_tac_toe;
+USE tic_tac_toe;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+---
+
+# ✅ **2. Create User (INSERT)**
+
+```sql
+INSERT INTO users (username, email, password_hash)
+VALUES ('john123', 'john@example.com', 'hashed_password_here');
+```
+
+---
+
+# ✅ **3. Read Users (SELECT)**
+
+### Get all users
+
+```sql
+SELECT * FROM users;
+```
+
+### Get user by ID
+
+```sql
+SELECT * FROM users WHERE id = 1;
+```
+
+### Get user by username
+
+```sql
+SELECT * FROM users WHERE username = 'john123';
+```
+
+---
+
+# ✅ **4. Update User (UPDATE)**
+
+### Update username & email
+
+```sql
+UPDATE users
+SET username = 'john_updated',
+    email = 'john_new@example.com'
+WHERE id = 1;
+```
+
+### Update password only
+
+```sql
+UPDATE users
+SET password_hash = 'new_hashed_pw'
+WHERE id = 1;
+```
+
+---
+
+# ✅ **5. Delete User (DELETE)**
+
+### Delete user by ID
+
+```sql
+DELETE FROM users WHERE id = 1;
+```
+
+---
+
+# 📌 Optional Enhancements
+
+If you want to track **player wins, losses, draws**, add a stats table:
+
+```sql
+CREATE TABLE user_stats (
+    user_id INT PRIMARY KEY,
+    wins INT DEFAULT 0,
+    losses INT DEFAULT 0,
+    draws INT DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+```
+
+Update stats example:
+
+```sql
+UPDATE user_stats
+SET wins = wins + 1
+WHERE user_id = 3;
+```
+
+---
+
